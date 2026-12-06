@@ -21,6 +21,8 @@ from pydantic import BaseModel
 
 import txt_to_bijoy_docx as conv
 
+from fastapi.responses import FileResponse
+
 BASE_DIR = Path(__file__).resolve().parent
 MAX_CHARS = 300_000          # Vercel এর রিকোয়েস্ট সাইজ সীমার ভেতরে থাকার জন্য
 DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -73,6 +75,42 @@ def _safe_name(name: str | None) -> str:
 
 
 # --------------------------------------------------------------------------- routes
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon():
+    return FileResponse(
+        path=BASE_DIR / "favicon.ico",
+        media_type="image/x-icon"
+    )
+
+@app.get("/favicon.png", include_in_schema=False)
+async def favicon():
+    return FileResponse(
+        path=BASE_DIR / "favicon.png",
+        media_type="image/x-icon"
+    )
+
+@app.get("/favicon.svg", include_in_schema=False)
+async def favicon():
+    return FileResponse(
+        path=BASE_DIR / "favicon.svg",
+        media_type="image/x-icon"
+    )
+
+@app.get("/robots.txt", include_in_schema=False)
+async def favicon():
+    return FileResponse(
+        path=BASE_DIR / "robots.txt",
+        media_type="text/plain"
+    )
+
+@app.get("/sitemap.xml", include_in_schema=False)
+async def favicon():
+    return FileResponse(
+        path=BASE_DIR / "sitemap.xml",
+        media_type="text/plain"
+    )
+
+
 @app.get("/", response_class=HTMLResponse)
 def home():
     return HTMLResponse((BASE_DIR / "index.html").read_text(encoding="utf-8"))
