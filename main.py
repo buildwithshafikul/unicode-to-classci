@@ -111,6 +111,18 @@ async def favicon():
     )
 
 
+@app.get("/fonts/{name}", include_in_schema=False)
+def font_file(name: str):
+    types = {"SutonnyMJ.woff2": "font/woff2", "SutonnyMJ.ttf": "font/ttf"}
+    if name not in types:
+        raise HTTPException(status_code=404)
+    return FileResponse(
+        path=BASE_DIR / "fonts" / name,
+        media_type=types[name],
+        headers={"Cache-Control": "public, max-age=31536000, immutable"},
+    )
+
+
 @app.get("/", response_class=HTMLResponse)
 def home():
     return HTMLResponse((BASE_DIR / "index.html").read_text(encoding="utf-8"))
